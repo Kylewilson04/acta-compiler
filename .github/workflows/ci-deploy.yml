@@ -95,6 +95,7 @@ jobs:
             --add-cloudsql-instances "${GCP_PROJECT_ID}:${GCP_REGION}:${CLOUDSQL_INSTANCE}" \
             --update-secrets "${SECRETS_SPEC}" \
             --update-env-vars "MIN_CONFIDENCE=0.70,DECISIVENESS_THRESHOLD=0.15,MAX_INLINE_OMISSIONS=25,ACTA_PUBLIC_SANDBOX_PREFIX=sandbox" \
+            --service-account "acta-cloud-run-sa@compounder-core-prod-487014.iam.gserviceaccount.com" \
             --quiet
           SERVICE_URL="$(gcloud run services describe "${CLOUD_RUN_SERVICE}" --project "${GCP_PROJECT_ID}" --region "${GCP_REGION}" --format='value(status.url)')"
           curl -sf "${SERVICE_URL}/v1/health"
