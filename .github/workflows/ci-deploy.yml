@@ -81,7 +81,7 @@ jobs:
       - name: Build distroless image via Cloud Build & deploy to Cloud Run
         run: |
           IMAGE_URI="${GCP_REGION}-docker.pkg.dev/${GCP_PROJECT_ID}/${ARTIFACT_REPO}/${CLOUD_RUN_SERVICE}:${GITHUB_SHA}"
-          gcloud builds submit --project "${GCP_PROJECT_ID}" --tag "${IMAGE_URI}" --machine-type=e2-highcpu-32 --service-account "ardyn-cloudbuild-sa@compounder-core-prod-487014.iam.gserviceaccount.com" --default-buckets-behavior=regional-user-owned-bucket .
+          gcloud builds submit --project "${GCP_PROJECT_ID}" --tag "${IMAGE_URI}" --machine-type=e2-highcpu-32 --service-account "projects/compounder-core-prod-487014/serviceAccounts/ardyn-cloudbuild-sa@compounder-core-prod-487014.iam.gserviceaccount.com" --default-buckets-behavior=regional-user-owned-bucket .
           SECRETS_SPEC="DATABASE_URL=acta-database-url:latest,ACTA_HOST_PRIVATE_KEY_HEX=acta-host-private-key:latest,ACTA_API_KEY=acta-api-key:latest"
           if gcloud secrets describe acta-github-client-id --project "${GCP_PROJECT_ID}" >/dev/null 2>&1 && \
              gcloud secrets describe acta-github-client-secret --project "${GCP_PROJECT_ID}" >/dev/null 2>&1; then
