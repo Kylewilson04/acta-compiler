@@ -1883,11 +1883,9 @@ async fn test_v166_time_pinned_replay_lapsed_override_margin_and_anchor_refusal_
         .expect("v1.6.6 archive with LAPSED_OVERRIDE_REOPENED + margin + attempted_checkpoint_hash must verify");
     assert_eq!(summary.verified_refusals, 1);
 
-    let parity_path = "/working_dir/c_25ba954dd262fd9b/artifacts/file_generation/ttl=63d/intermediate/v166_parity_archive.json";
-    if let Some(parent) = std::path::Path::new(parity_path).parent() {
-        let _ = std::fs::create_dir_all(parent);
-    }
-    let _ = std::fs::write(parity_path, serde_json::to_vec_pretty(&v166_archive).unwrap());
+    let parity_dir = std::env::temp_dir().join("acta-parity-exports");
+    std::fs::create_dir_all(&parity_dir).unwrap();
+    let _ = std::fs::write(parity_dir.join("v166_parity_archive.json"), serde_json::to_vec_pretty(&v166_archive).unwrap());
 
     let mut tampered = v166_archive;
     tampered
@@ -2311,11 +2309,9 @@ async fn test_v167_directives_escaping_validation_budget_and_parity() {
     verify_export_archive(&v167_archive, &host_key.verifying_key().to_bytes())
         .expect("v1.6.7 archive with resolved_facts_omitted + escaped bodies must verify");
 
-    let parity_v167 = "/working_dir/c_25ba954dd262fd9b/artifacts/file_generation/ttl=63d/intermediate/v167_parity_archive.json";
-    if let Some(parent) = std::path::Path::new(parity_v167).parent() {
-        let _ = std::fs::create_dir_all(parent);
-    }
-    std::fs::write(parity_v167, serde_json::to_vec_pretty(&v167_archive).unwrap()).unwrap();
+    let parity_dir = std::env::temp_dir().join("acta-parity-exports");
+    std::fs::create_dir_all(&parity_dir).unwrap();
+    std::fs::write(parity_dir.join("v167_parity_archive.json"), serde_json::to_vec_pretty(&v167_archive).unwrap()).unwrap();
 }
 
 
@@ -2761,8 +2757,8 @@ async fn test_v170_ppa1_author_sig_write_chain_answer_cache_and_parity_export() 
         "corrupted Ed25519 author signature on claim must fail ExportArchive verification"
     );
 
-    let out_dir = std::path::Path::new("/working_dir/c_25ba954dd262fd9b/artifacts/file_generation/ttl=63d/intermediate");
-    let _ = std::fs::create_dir_all(out_dir);
+    let out_dir = std::env::temp_dir().join("acta-parity-exports");
+    std::fs::create_dir_all(&out_dir).unwrap();
     std::fs::write(
         out_dir.join("v170_parity_archive.json"),
         serde_json::to_vec_pretty(&v170_archive).unwrap(),
